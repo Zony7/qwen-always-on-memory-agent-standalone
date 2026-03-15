@@ -1,0 +1,13 @@
+batch_order,doc_id,priority,domain,title,url,expected_focus,success_criteria
+1,ALIYUN-002,P0,compute,云服务器ECS的基本概念,https://help.aliyun.com/zh/ecs/terms,"基础术语边界、术语标准化、概念型实体","能够抽出 ECS实例、实例规格、镜像、公共镜像、云助手 等关键术语，且 summary 不空泛"
+2,ALIYUN-004,P0,network,地域和可用区,https://help.aliyun.com/zh/ecs/user-guide/regions-and-zones,"公共基础术语、层级关系","能够区分 地域 / 可用区，并给出“地域包含可用区”这类清晰关系"
+3,ALIYUN-003,P0,network,什么是专有网络VPC,https://help.aliyun.com/zh/vpc/product-overview/what-is-vpc,"网络核心实体、子网与路由关系","能够抽出 VPC、交换机、路由表、网关、NAT网关、CEN，并识别归属或连接关系"
+4,ALIYUN-001,P0,compute,什么是云服务器ECS,https://help.aliyun.com/zh/ecs/user-guide/what-is-ecs,"计算核心实体与部署关系","能够抽出 ECS实例、镜像、快照、安全组、VPC、地域、可用区，并识别部署/绑定关系"
+5,ALIYUN-005,P0,storage,什么是对象存储OSS,https://help.aliyun.com/zh/oss/user-guide/what-is-oss,"存储对象模型","能够抽出 OSS、Bucket、Object、Region、Endpoint、AccessKey，并识别存储位置关系"
+6,ALIYUN-006,P0,iam,什么是访问控制RAM,https://help.aliyun.com/zh/ram/product-overview/what-is-ram/,"身份与权限体系","能够抽出 RAM、RAM用户、RAM角色、权限策略、ABAC，并识别管理/授予关系"
+7,ALIYUN-007,P1,iam,什么是STS,https://help.aliyun.com/zh/ram/what-is-sts,"临时凭证与角色切换","能够抽出 STS、AssumeRole、RAM角色、STS Token，并识别“通过STS获取临时凭证”"
+8,ALIYUN-008,P1,lb,负载均衡SLB产品家族介绍,https://help.aliyun.com/zh/slb/product-overview/slb-overview,"产品家族上下位关系","能够区分 SLB、ALB、NLB、CLB，并识别“属于产品家族”的关系"
+9,ALIYUN-009,P1,lb,什么是应用型负载均衡ALB,https://help.aliyun.com/zh/slb/application-load-balancer/product-overview/what-is-alb/,"七层负载均衡与云原生集成","能够抽出 ALB、Ingress、Kubernetes、EIP，并识别“作为/集成/通过”关系"
+10,ALIYUN-011,P1,container,什么是容器服务Kubernetes版,https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/product-overview/what-is-ack,"云原生控制面、节点池、权限体系","能够抽出 ACK、控制面、Worker节点、节点池、RBAC、RAM，并识别集群归属关系"
+11,ALIYUN-012,P1,interconnect,什么是云企业网,https://help.aliyun.com/zh/cen/product-overview/what-is-cen/,"跨地域互联与转发关系","能够抽出 CEN、TR、VPC连接、VPN连接、VBR连接，并识别连接/转发关系"
+12,ALIYUN-015,P1,compute,云服务器ECS支持的云服务,https://help.aliyun.com/zh/ecs/services-that-work-with-ecs,"跨产品关系验证","能够从一篇文档中识别 ECS 与 RDS、KMS 等跨产品关系"

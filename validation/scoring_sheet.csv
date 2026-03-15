@@ -1,0 +1,13 @@
+doc_id,title,entity_extraction_score_1_to_5,relation_signal_score_1_to_5,readability_score_1_to_5,helpfulness_for_term_bank_1_to_5,major_errors,keep_as_candidate_yes_no,reviewer_notes
+ALIYUN-002,云服务器ECS的基本概念,5,4,4,4,,yes,"自动评分：术语命中 6/6 | 检测到关系关键词：实例规格, 定义, 公共镜像, 镜像, 云助手, 用于"
+ALIYUN-004,地域和可用区,5,5,4,5,,yes,"自动评分：术语命中 5/5 | 检测到关系关键词：ECS, 地域, 地域, 包含, 可用区, DescribeRegions"
+ALIYUN-003,什么是专有网络VPC,5,4,4,4,,yes,"自动评分：术语命中 7/7 | 检测到关系关键词：交换机, VPC, 路由表, VPC, VPC, 基于"
+ALIYUN-001,什么是云服务器ECS,5,4,4,4,,yes,"自动评分：术语命中 9/9 | 检测到关系关键词：ECS实例, 地域, ECS实例, 可用区, ECS实例, VPC"
+ALIYUN-005,什么是对象存储OSS,5,4,4,4,,yes,"自动评分：术语命中 7/7 | 检测到关系关键词：Object, Bucket, Bucket, Region, Endpoint, 对应"
+ALIYUN-006,什么是访问控制RAM,5,4,4,4,,yes,"自动评分：术语命中 7/7 | 检测到关系关键词：RAM, 管理, 身份与权限, RAM, RAM用户, RAM"
+ALIYUN-007,什么是STS,5,4,4,4,,yes,"自动评分：术语命中 5/5 | 检测到关系关键词：RAM角色, 通过, RAM用户, 调用, AssumeRole, STS Token"
+ALIYUN-008,负载均衡SLB产品家族介绍,5,3,4,4,,yes,"自动评分：术语命中 8/8 | 检测到关系关键词：ALB, SLB产品家族, NLB, SLB产品家族, CLB, SLB产品家族"
+ALIYUN-009,什么是应用型负载均衡ALB,5,4,4,4,,yes,"自动评分：术语命中 8/8 | 检测到关系关键词：ALB, 面向, 应用层负载场景, ALB, 云原生Ingress网关, ALB"
+ALIYUN-011,什么是容器服务Kubernetes版,5,4,4,4,,yes,"自动评分：术语命中 9/9 | 检测到关系关键词：ACK, 提供, Kubernetes容器服务, ACK托管集群, Worker节点, ACK集群"
+ALIYUN-012,什么是云企业网,5,5,4,5,,yes,"自动评分：术语命中 6/6 | 检测到关系关键词：CEN, 通过, TR, 连接, VPC, TR"
+ALIYUN-015,云服务器ECS支持的云服务,4,3,4,4,KMS,yes,"自动评分：术语命中 3/4 | 检测到关系关键词：ECS, 使用, RDS, 使用, ECS | 可能遗漏术语：KMS"
