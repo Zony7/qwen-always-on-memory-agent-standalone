@@ -1,2 +1,1 @@
-"""Qwen Always-On Memory Agent."""
-
+"""Historical fault diagnosis agent."""

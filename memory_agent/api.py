@@ -1,41 +1,20 @@
 from __future__ import annotations
 
-import asyncio
-import logging
-from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException
 
 from memory_agent.config import settings
-from memory_agent.models import IngestRequest, QueryRequest
-from memory_agent.service import MemoryService
-from memory_agent.watcher import consolidation_loop, watch_inbox
+from memory_agent.diagnosis import HistoricalDiagnosisService
+from memory_agent.models import ConsolidateRequest, DiagnosisRequest, HistoricalCaseImportRequest, HistoricalIngestRequest
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s %(message)s",
-)
 
 @lru_cache(maxsize=1)
-def get_service() -> MemoryService:
-    return MemoryService()
+def get_service() -> HistoricalDiagnosisService:
+    return HistoricalDiagnosisService()
 
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    service = get_service()
-    watcher_task = asyncio.create_task(watch_inbox(service))
-    consolidation_task = asyncio.create_task(consolidation_loop(service))
-    try:
-        yield
-    finally:
-        watcher_task.cancel()
-        consolidation_task.cancel()
-        await asyncio.gather(watcher_task, consolidation_task, return_exceptions=True)
-
-
-app = FastAPI(title=settings.app_name, lifespan=lifespan)
+app = FastAPI(title=settings.app_name)
 
 
 @app.get("/health")
@@ -45,48 +24,58 @@ def health() -> dict:
 
 @app.get("/status")
 def status() -> dict:
-    return get_service().status()
+    return get_service().db.status().model_dump()
 
 
 @app.get("/memories")
-def memories() -> list[dict]:
+def list_memories() -> list[dict]:
     return get_service().list_memories()
 
 
 @app.post("/ingest")
-def ingest(payload: IngestRequest) -> dict:
-    service = get_service()
+def ingest_case(payload: HistoricalIngestRequest) -> dict:
     try:
-        if payload.file_path:
-            return service.ingest_file(payload.file_path)
-        if payload.text:
-            return service.ingest_text(payload.text, source=payload.source)
-        raise HTTPException(status_code=400, detail="text or file_path is required")
-    except FileNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return get_service().ingest_case(payload)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@app.post("/query")
-def query(payload: QueryRequest) -> dict:
-    service = get_service()
+@app.post("/memories")
+def create_structured_memory(payload: HistoricalCaseImportRequest) -> dict:
     try:
-        return service.query(payload.question)
+        return get_service().import_structured_case(payload)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/memories/seed")
+def seed_memories() -> dict:
+    return get_service().seed_sample_cases()
 
 
 @app.post("/consolidate")
-def consolidate() -> dict:
-    return get_service().consolidate()
+def consolidate(payload: ConsolidateRequest | None = None) -> dict:
+    return get_service().consolidate(payload or ConsolidateRequest())
 
 
-@app.delete("/memories/{memory_id}")
-def delete_memory(memory_id: int) -> dict:
-    return get_service().delete_memory(memory_id)
+@app.get("/patterns")
+def list_patterns() -> list[dict]:
+    return get_service().list_patterns()
 
 
-@app.post("/clear")
-def clear() -> dict:
-    return get_service().clear()
+@app.post("/diagnose")
+def diagnose(payload: DiagnosisRequest) -> dict:
+    try:
+        return get_service().diagnose(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/runs")
+def list_runs() -> list[dict]:
+    return get_service().list_runs()
+
+
+@app.delete("/data")
+def clear_all() -> dict:
+    return get_service().clear_all()
