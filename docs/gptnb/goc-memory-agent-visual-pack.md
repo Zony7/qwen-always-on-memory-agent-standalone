@@ -1,10 +1,10 @@
-# GOC 历史故障记忆智能体：视觉增强图包
+# 冰山引擎历史故障记忆智能体：视觉增强图包
 
 这份文件提供了一套适合领导汇报的 Mermaid 图，可直接插入你的方案文档。
 
 ---
 
-## 图 1：在 GOC 多智能体体系中的定位
+## 图 1：在冰山引擎多智能体体系中的定位
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#F5F9FF", "primaryTextColor": "#1F2937", "primaryBorderColor": "#5B8FF9", "lineColor": "#7C8DA6", "secondaryColor": "#EEF5FF", "tertiaryColor": "#F8FBFF", "fontFamily": "PingFang SC, Microsoft YaHei, Arial"}}}%%
@@ -19,7 +19,7 @@ flowchart LR
     U2[各部门诊断 Agent]:::upstream --> M
     U3[告警 / 日志 / 指标 / 变更摘要]:::upstream --> M
 
-    subgraph GOC[GOC 多智能体诊断体系]
+    subgraph ICEBERG[冰山引擎多智能体诊断体系]
         direction LR
         P[计划 / 编排 Agent]:::core --> M[历史故障记忆智能体<br/>Historical Incident Memory Agent]:::highlight
         M --> E[评估 Agent]:::core
@@ -31,7 +31,7 @@ flowchart LR
     M --> K3[故障本体<br/>Object / Link / Action]:::platform
 ```
 
-**讲法建议**：这页要强调它不是另起炉灶，而是补齐 GOC 多智能体体系中的“历史经验推理层”。
+**讲法建议**：这页要强调它不是另起炉灶，而是补齐冰山引擎多智能体体系中的“历史经验推理层”。
 
 ---
 

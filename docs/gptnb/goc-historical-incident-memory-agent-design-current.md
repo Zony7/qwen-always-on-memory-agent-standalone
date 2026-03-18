@@ -1,4 +1,4 @@
-# GOC 历史故障记忆智能体设计方案（汇报稿）
+# 冰山引擎历史故障记忆智能体设计方案（汇报稿）
 
 **副标题：面向阿里云稳定性治理体系的 AI-Native Diagnostic Memory Layer**
 
@@ -6,13 +6,13 @@
 
 ## 一页摘要
 
-在 GOC 现有多智能体诊断体系中，前置智能体已经能够完成故障探索、部门诊断能力调用、计划编排与结果评估；当前仍然缺少一个专门负责**“基于历史故障进行诊断”**的专业子智能体。这个空缺，本质上不是再做一个通用问答 Agent，而是补上一层**面向故障场景的长期记忆与案例推理能力**。
+在冰山引擎现有多智能体诊断体系中，前置智能体已经能够完成故障探索、部门诊断能力调用、计划编排与结果评估；当前仍然缺少一个专门负责**“基于历史故障进行诊断”**的专业子智能体。这个空缺，本质上不是再做一个通用问答 Agent，而是补上一层**面向故障场景的长期记忆与案例推理能力**。
 
 本方案定义的不是“历史文档检索助手”，而是一个**历史故障记忆智能体（Historical Incident Memory Agent）**：它把历史故障、复盘、Runbook 和标准排障经验沉淀成可计算、可召回、可推理的长期诊断记忆；再把当前故障表示为一个可演进的 `incident_snapshot`，结合工作记忆、证据对齐、反证检查与候选根因排序，输出面向上层编排体系可消费的**结构化诊断信号**。
 
 从业界趋势看，主流 Agent Memory 体系已经普遍从“把更多对话塞进上下文”转向“短期状态 + 长期记忆 + 动态提取/更新/召回”的设计：LangGraph 将 memory 区分为 thread-scoped 的短期状态与跨会话长期 memory；LlamaIndex 的 `Memory` 同时支持短期和长期记忆；Google ADK 将 `Session/State` 与 `MemoryService` 分离，Vertex AI Memory Bank 则使用 Gemini 从会话中提取关键记忆；mem0 进一步将 memory 抽象为独立的 memory layer，强调 extract / consolidate / retrieve 的长期记忆架构；Palantir Ontology 则用 object types、link types、action types 和 functions 构建可治理的语义与动作层。[1][2][3][4][5][6][7][8]
 
-因此，这个方案不是“自创一套与业界脱节的新东西”，而是把最前沿的 **AI-native memory architecture**、**ontology-driven modeling** 和 **case-based reasoning** 方法，落到 GOC 的真实故障诊断场景里。
+因此，这个方案不是“自创一套与业界脱节的新东西”，而是把最前沿的 **AI-native memory architecture**、**ontology-driven modeling** 和 **case-based reasoning** 方法，落到冰山引擎的真实故障诊断场景里。
 
 ---
 
@@ -20,7 +20,7 @@
 
 ## 1.1 定位
 
-本方案要建设的是一个嵌入 GOC 多智能体体系中的**专业诊断子智能体**：
+本方案要建设的是一个嵌入冰山引擎多智能体体系中的**专业诊断子智能体**：
 
 **历史故障记忆智能体（Historical Incident Memory Agent）**。
 
@@ -50,9 +50,9 @@
 - 历史经验无法稳定转化为当前故障的可执行诊断信号；
 - 通用 RAG 可以“找相关文本”，但很难完成证据对齐、反证分析和诊断闭环。
 
-因此，需要一个专门的智能体来承担“**历史经验 -> 诊断记忆 -> 当前故障推理**”这条链路，把 GOC 体系中的经验资产变成真正可复用的生产能力。
+因此，需要一个专门的智能体来承担“**历史经验 -> 诊断记忆 -> 当前故障推理**”这条链路，把冰山引擎体系中的经验资产变成真正可复用的生产能力。
 
-## 1.3 在 GOC 多智能体体系中的位置
+## 1.3 在冰山引擎多智能体体系中的位置
 
 这个智能体建议作为上层诊断编排体系中的**专业 Memory Agent** 存在：
 
@@ -140,11 +140,11 @@ Palantir Foundry 官方文档将 Ontology 描述为把企业现有数据源映�
 - 用 **案例推理 + 证据约束** 输出可解释诊断信号；
 - 用 **memory consolidation** 把有效诊断闭环反哺到长期知识层。
 
-这套思路与 mem0 的 extract / consolidate / retrieve、Google 的 session / long-term memory 分层、Always On Memory Agent 的持续整理思路，以及 Palantir 的 ontology 驱动语义与动作层，是方向一致的；但它在落地上更贴近 GOC 的真实故障场景。[3][4][6][7][11]
+这套思路与 mem0 的 extract / consolidate / retrieve、Google 的 session / long-term memory 分层、Always On Memory Agent 的持续整理思路，以及 Palantir 的 ontology 驱动语义与动作层，是方向一致的；但它在落地上更贴近冰山引擎的真实故障场景。[3][4][6][7][11]
 
 ## 3.2 我们的设计不是“聊天记忆”，而是“诊断记忆”
 
-在通用 Agent 里，memory 常用来记住用户偏好、历史会话和任务连续性；在 GOC 场景里，我们把它升级为**诊断记忆（Diagnostic Memory）**，其核心对象不再是“用户喜欢什么”，而是：
+在通用 Agent 里，memory 常用来记住用户偏好、历史会话和任务连续性；在冰山引擎场景里，我们把它升级为**诊断记忆（Diagnostic Memory）**，其核心对象不再是“用户喜欢什么”，而是：
 
 - 某类故障的典型症状是什么；
 - 哪些错误码与哪类根因高度相关；
@@ -212,7 +212,7 @@ Palantir Foundry 官方文档将 Ontology 描述为把企业现有数据源映�
 
 ### 自顶向下（Top-down）
 
-先由 GOC 与领域专家定义一组稳定的核心对象、关系和动作，形成中台级的诊断语义骨架。建议至少包括：
+先由冰山引擎与领域专家定义一组稳定的核心对象、关系和动作，形成中台级的诊断语义骨架。建议至少包括：
 
 #### 对象层（Object Types）
 - `Incident`
@@ -307,7 +307,7 @@ flowchart LR
 
 **主干靠结构化案例推理，语义检索只负责补召回。**
 
-这与 Google Always On Memory Agent 强调 structured memory 而不是单纯 embedding store 的思路，以及 mem0 对不同 memory 层级的治理方式，是一致的；但我们会保留混合检索能力，以适应 GOC 真实数据的复杂性。[6][8]
+这与 Google Always On Memory Agent 强调 structured memory 而不是单纯 embedding store 的思路，以及 mem0 对不同 memory 层级的治理方式，是一致的；但我们会保留混合检索能力，以适应冰山引擎真实数据的复杂性。[6][8]
 
 ## 3.8 输出：给上层系统的是 `diagnostic_signal`，不是长篇解释
 
@@ -404,7 +404,7 @@ flowchart LR
 
 # 5. 总结
 
-从 GOC 当前多智能体架构出发，这个历史故障记忆智能体的建设意义非常明确：它补上的不是一个普通问答能力，而是一层面向故障场景的 **AI-native memory infrastructure**。
+从冰山引擎当前多智能体架构出发，这个历史故障记忆智能体的建设意义非常明确：它补上的不是一个普通问答能力，而是一层面向故障场景的 **AI-native memory infrastructure**。
 
 它向上服务于编排 Agent 和评估 Agent，向下连接历史故障、复盘资产、Runbook 和诊断经验；在中间，通过 `incident_snapshot`、长期诊断记忆、工作记忆、故障本体、案例推理和证据约束，把“历史经验”转化成“当前故障可消费的诊断信号”。
 
@@ -417,7 +417,7 @@ flowchart LR
 
 因此，这个方案的本质不是“把历史故障接进一个 RAG”，而是：
 
-**把 GOC 的历史故障资产升级为一套可持续演进、可解释、可治理、可反哺的诊断记忆系统。**
+**把冰山引擎的历史故障资产升级为一套可持续演进、可解释、可治理、可反哺的诊断记忆系统。**
 
 如果用一句更适合汇报的表述来总结，这个智能体的价值可以概括为：
 
